@@ -1,0 +1,644 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Alan Sans", sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primary-color: #fff;
+  --secondary-color: #f7cf46;
+  --grey: #cdcdcd;
+}
+
+body {
+  line-height: 1.6;
+  background-color: #fff;
+  /* Polkadot Background */
+  background-image: radial-gradient(#ccc 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #333;
+}
+
+/* ===== Navbar ===== */
+header {
+  background: rgba(247, 207, 70, 0.45);
+  /* warna #f7cf46 tapi transparan */
+  backdrop-filter: blur(12px);
+  /* efek blur di belakang */
+  -webkit-backdrop-filter: blur(12px);
+  /* untuk Safari */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* chatgpt */
+header.scrolled {
+  background: rgba(247, 207, 70, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+/* === Navbar muncul dari atas ke bawah === */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+header {
+  animation: slideDown 0.8s ease-out forwards;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 80px 40px;
+}
+
+.hero-text h2 {
+  font-size: 4rem;
+  margin-bottom: 5px;
+}
+
+.hero-text .name-heading2 {
+  color: #ffcc00;
+}
+
+.hero-text h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #666;
+}
+/* === "Hai, saya" dan "Front-End Web Developer" - Fade + Slide === */
+.greeting,
+.role {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 1s ease-out forwards;
+}
+
+.greeting {
+  animation-delay: 0.2s;
+}
+
+.role {
+  animation-delay: 2.8s; /* muncul setelah nama selesai diketik */
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === "Kharisma Fitriatul Aulia" - Typing Effect === */
+.name-heading2 {
+  color: #ffcc00;
+  font-weight: 700;
+  border-right: 3px solid #ffcc00;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: typingName 2.5s steps(25), blinkName 0.8s step-end infinite alternate;
+  animation-delay: 1s;
+  opacity: 1;
+}
+
+@keyframes typingName {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blinkName {
+  50% { border-color: transparent; }
+}
+
+.hero-image img {
+  max-width: 300px;
+  border-radius: 50%;
+  border: 5px solid #ffcc00;
+  margin-left: 2rem;
+}
+
+/* === "Hai, saya" muncul halus === */
+.greeting {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 1s ease-out forwards;
+  animation-delay: 0s; /* langsung muncul */
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === "Kharisma Fitriatul Aulia" diketik bareng dengan Hai, saya === */
+.name-heading2 {
+  color: #ffcc00;
+  font-weight: 700;
+  border-right: 3px solid #ffcc00;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  opacity: 1;
+  width: 0;
+  animation: typingName 2.8s steps(26) 0.3s forwards, blinkName 0.8s step-end infinite alternate;
+}
+
+@keyframes typingName {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blinkName {
+  50% { border-color: transparent; }
+}
+
+/* === "Front-End Web Developer" muncul halus setelah nama selesai === */
+.role {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 1s ease-out 3.4s forwards;
+}
+
+
+/* ===== Section General ===== */
+section {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* ===== About Section ===== */
+.about {
+  background: var(--secondary-color);
+  color: #000;
+  position: relative;
+  padding: 60px 40px;
+  clip-path: polygon(0 0, 100% 10%, 100% 99%, 0% 100%);
+  text-align: center;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: #444;
+}
+
+
+/* ===== Skills Section ===== */
+.skills-list {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.skill-item {
+  text-align: center;
+  background: #fff;
+  /* card putih */
+  padding: 20px;
+  border-radius: 12px;
+  /* sudut membulat */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  width: 120px;
+  /* biar ukuran konsisten */
+}
+
+.skill-item:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.skill-item svg {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.skill-item:hover svg {
+  transform: scale(1.1);
+}
+
+.skill-item p {
+  font-family: "Alan Sans", sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #333;
+}
+
+
+/* ===== Projects Section ===== */
+.projects .section-sub {
+  color: #666;
+  margin: -10px 0 30px;
+}
+
+.project-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.project-item {
+  background: #fff;
+  width: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-thumb {
+  height: 180px;
+  background: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.project-body h3 {
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.project-body p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: #fff4c7;
+  color: #8a6d00;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.btn {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid #f7cf46;
+  transition: all 0.3s ease;
+}
+
+.btn-solid {
+  background: #f7cf46;
+  color: #222;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #333;
+}
+
+.btn:hover {
+  background: #C8A734;
+  border-color: #C8A734;
+  color: #fff;
+}
+
+/* ===== Footer Section ===== */
+.footer {
+  background: linear-gradient(to top, #fff9e5, #fbfcfb);
+  padding: 60px 20px;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 50px;
+  border-top: 2px solid #F9DE8A;
+  padding-top: 40px;
+}
+
+/* Kiri */
+.footer-left {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-left h2 {
+  color: #C8A734;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.footer-left p {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.footer-nav li {
+  margin-bottom: 8px;
+}
+
+.footer-nav a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #C8A734;
+}
+
+.footer-socials a {
+  color: #555;
+  font-size: 1.5rem;
+  margin-right: 15px;
+  transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #F7CF46;
+  transform: translateY(-3px);
+}
+
+/* Kanan (Form Contact) */
+.footer-right {
+  flex: 1;
+  min-width: 280px;
+}
+
+.footer-right h3 {
+  color: #222;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #f7cf46;
+}
+
+.contact-form button {
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+
+
+/* Footer bawah */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #CDCDCD;
+  margin-top: 40px;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.footer-bottom strong {
+  color: #C8A734;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet (max-width: 992px) */
+@media (max-width: 992px) {
+  nav ul.nav-links {
+    gap: 10px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-text h2 {
+    font-size: 2.5rem;
+  }
+
+  .hero-text h3 {
+    font-size: 1.3rem;
+  }
+
+  .hero-image img {
+    max-width: 200px;
+    margin: 20px 0;
+  }
+
+  .skills-list {
+    gap: 20px;
+  }
+
+  .project-list {
+    gap: 20px;
+  }
+
+  .project-item {
+    width: 90%;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+}
+
+/* Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+  header {
+    padding: 10px 20px;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .nav-links {
+    display: none;
+    /* bisa diganti hamburger menu nanti */
+  }
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .hero-text h2 {
+    font-size: 2rem;
+  }
+
+  .hero-text h3 {
+    font-size: 1.1rem;
+  }
+
+  .hero-image img {
+    width: 160px;
+    border-width: 3px;
+  }
+
+  .skills-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .skill-item {
+    width: 80%;
+  }
+
+  .project-item {
+    width: 100%;
+  }
+
+  .footer-left {
+    min-width: 100%;
+  }
+  .footer-right { 
+    width: 100%; 
+  }
+}
